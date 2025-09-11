@@ -1,26 +1,36 @@
-import React from 'react';
-import logo from './logo.svg';
+import { useEffect, useState } from 'react';
 import './App.css';
 
+const withAuth = (WrappedComponent: any) => {
+  return (props: Props) => {
+    const [isAuthenticated, setIsAuthenticated] = useState(false)
+    
+    useEffect(() => {
+      setIsAuthenticated(false)
+    }, [])
+
+    if (!isAuthenticated) {
+      return <div>Login here</div>
+    }
+
+    return <WrappedComponent {...props} />
+  }
+}
+
+const Dashboard = (props: Props) => <div>Welcome to Dashboard! {props.title}</div>
+
 function App() {
+const ProtectedDashboard = withAuth(Dashboard)
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <ProtectedDashboard title='hey' />
     </div>
   );
+}
+
+interface Props {
+  title: string;
 }
 
 export default App;
