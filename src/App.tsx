@@ -1,36 +1,22 @@
-import { useEffect, useState } from 'react';
-import './App.css';
+import React, { useEffect, useState } from 'react';
 
-const withAuth = (WrappedComponent: any) => {
-  return (props: Props) => {
-    const [isAuthenticated, setIsAuthenticated] = useState(false)
-    
-    useEffect(() => {
-      setIsAuthenticated(false)
-    }, [])
-
-    if (!isAuthenticated) {
-      return <div>Login here</div>
-    }
-
-    return <WrappedComponent {...props} />
+class App extends React.Component {
+  constructor(props: {}) {
+    super(props);
+    this.state = { time: new Date() };
   }
-}
 
-const Dashboard = (props: Props) => <div>Welcome to Dashboard! {props.title}</div>
+  componentDidMount() {
+    this.setState({ time: "Time never changes" });
+  }
 
-function App() {
-const ProtectedDashboard = withAuth(Dashboard)
-
-  return (
-    <div className="App">
-      <ProtectedDashboard title='hey' />
-    </div>
-  );
-}
-
-interface Props {
-  title: string;
+  render() {
+    return (
+      <div className="App">
+        Look at the time: {this.state.time}
+      </div>
+    );
+  }
 }
 
 export default App;
